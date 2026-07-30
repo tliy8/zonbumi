@@ -1,1 +1,89 @@
-{}
+{
+  "Index": {
+    "title": "Daripada Pengambilan kepada Penghantaran",
+    "header": {
+      "brand": "Zon Bumijaya",
+      "nav": {
+        "whoWeAre": "Siapa Kami",
+        "products": "Koleksi",
+        "process": "Proses",
+        "store": "KEDAI"
+      },
+      "enterStore": "Masuk Kedai"
+    },
+    "hero": {
+      "badge": "Mencipta sejak 1994",
+      "titleLine1": "Potongan",
+      "titleLine2": "Tuan.",
+      "cta": "Masuk Kedai"
+    },
+    "about": {
+      "title": "Alam semula jadi bertemu ketepatan industri.",
+      "description1": "Selama tiga dekad, Zon Bumijaya telah mentakrifkan semula pembuatan kayu. Kami bukan sekadar memotong kayu; kami merekayasa kesempurnaan struktur menggunakan mesin CNC terkini untuk memaksimumkan hasil dan mengurangkan sisa.",
+      "description2": "Daripada palet kayu pepejal berkuasa tinggi kepada rasuk berlamina seni bina, produk kami membentuk tulang belakang yang tidak kelihatan bagi rantaian bekalan global."
+    },
+    "collection": {
+      "title": "Koleksi",
+      "viewDirectory": "Lihat Direktori Langsung"
+    },
+    "process": {
+      "title": "Proses"
+    },
+    "inquiries": {
+      "title": "Pertanyaan",
+      "faq1Question": "Apakah jenis kayu yang anda proses?",
+      "faq1Answer": "Kami pakar dalam memproses pelbagai kayu keras dan lembut yang sesuai untuk aplikasi industri, termasuk produk teras kami: palet kayu pepejal, kayu berlamina, dan sambungan jari.",
+      "faq2Question": "Adakah anda menawarkan saiz tersuai?",
+      "faq2Answer": "Ya, mesin CNC terkini kami membolehkan kami memotong dan menyesuaikan kayu mengikut spesifikasi operasi anda dengan sisa minimum.",
+      "faq3Question": "Ke manakah anda menghantar?",
+      "faq3Answer": "Kami mengurus penghantaran berskala industri secara global, dengan fokus kuat ke atas Malaysia dan rantau Asia Tenggara yang lebih luas."
+    },
+    "footer": {
+      "navigation": "Navigasi",
+      "contact": "Hubungi",
+      "description": "Proses yang teliti memastikan ketepatan berskala industri dan kualiti artisanal bagi setiap kepingan kayu."
+    }
+  },
+  "Shop": {
+    "header": {
+      "badge": "Papan Hadapan Lunar PHP"
+    },
+    "hero": {
+      "title": "Katalog Kayu",
+      "description": "Terokai kayu struktur dan palet premium kami."
+    },
+    "filters": {
+      "grades": {
+        "all": "Semua Gred",
+        "structural": "Struktural (S1/S2)",
+        "appearance": "Penampilan (A/B)"
+      },
+      "sort": {
+        "default": "Susun ikut Lalai",
+        "priceAsc": "Harga: Rendah ke Tinggi",
+        "priceDesc": "Harga: Tinggi ke Rendah"
+      }
+    },
+    "empty": {
+      "title": "Tiada Produk Ditemui",
+      "description": "Tidak dapat mengambil produk daripada Lunar."
+    },
+    "product": {
+      "details": "Butiran",
+      "back": "Kembali ke Katalog",
+      "unit": "Unit (Borong)",
+      "description": "Penerangan",
+      "specs": {
+        "title": "Spesifikasi Teknikal",
+        "grade": "Gred",
+        "gradeValue": "Struktural Premium",
+        "moisture": "Kandungan Kelembapan",
+        "moistureValue": "< 12% (Kering Tanur)",
+        "treatment": "Rawatan",
+        "treatmentValue": "Dirawat Haba (ISPM 15)"
+      },
+      "cta": "Tambah ke Sebut Harga / Troli"
+    }
+  }
+}
+

@@ -1,4 +1,5 @@
 import { fetchProductBySku } from '@/lib/api/lunar';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 
@@ -10,7 +11,8 @@ interface ProductPageProps {
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  const t = await getTranslations({ locale, namespace: 'Shop' });
   const product = await fetchProductBySku(slug);
 
   if (!product) {
@@ -22,8 +24,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {/* Simple Header */}
       <header className="bg-surface-dim py-8 px-gutter border-b border-white/5 mb-8">
         <div className="max-w-container-max mx-auto flex justify-between items-center">
-          <Link href="/shop" className="font-body text-sm text-on-surface-variant hover:text-white transition-colors flex items-center gap-2">
-            ← Back to Catalog
+          <Link href={`/${locale}/shop`} className="font-body text-sm text-on-surface-variant hover:text-white transition-colors flex items-center gap-2">
+            ← {t('product.back')}
           </Link>
           <span className="font-body text-xs uppercase tracking-widest text-primary border border-primary/30 px-3 py-1 rounded-full">
             Lunar PHP
@@ -69,12 +71,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.formattedPrice}
             </span>
             <span className="font-body text-on-surface-variant mb-1">
-              / Unit (Wholesale)
+              / {t('product.unit')}
             </span>
           </div>
 
           <div className="mb-12">
-            <h3 className="font-display text-xl text-white mb-4">Description</h3>
+            <h3 className="font-display text-xl text-white mb-4">{t('product.description')}</h3>
             <p className="font-body text-on-surface-variant text-lg leading-relaxed">
               {product.description}
             </p>
@@ -82,14 +84,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           {/* B2B Technical Specs Mockup */}
           <div className="mb-12">
-            <h3 className="font-display text-xl text-white mb-4">Technical Specifications</h3>
+            <h3 className="font-display text-xl text-white mb-4">{t('product.specs.title')}</h3>
             <div className="grid grid-cols-2 gap-y-4 font-body border border-white/10 p-6 bg-surface-variant">
-              <div className="text-on-surface-variant">Grade</div>
-              <div className="text-white">Premium Structural</div>
-              <div className="text-on-surface-variant">Moisture Content</div>
-              <div className="text-white">&lt; 12% (Kiln Dried)</div>
-              <div className="text-on-surface-variant">Treatment</div>
-              <div className="text-white">Heat Treated (ISPM 15)</div>
+              <div className="text-on-surface-variant">{t('product.specs.grade')}</div>
+              <div className="text-white">{t('product.specs.gradeValue')}</div>
+              <div className="text-on-surface-variant">{t('product.specs.moisture')}</div>
+              <div className="text-white">{t('product.specs.moistureValue')}</div>
+              <div className="text-on-surface-variant">{t('product.specs.treatment')}</div>
+              <div className="text-white">{t('product.specs.treatmentValue')}</div>
             </div>
           </div>
 
@@ -101,7 +103,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <button className="px-4 py-3 text-white hover:text-primary transition-colors">+</button>
             </div>
             <button className="flex-1 bg-primary text-on-primary font-body uppercase tracking-widest px-8 py-4 rounded hover:bg-primary/90 transition-colors">
-              Add to Quote / Cart
+              {t('product.cta')}
             </button>
           </div>
         </div>

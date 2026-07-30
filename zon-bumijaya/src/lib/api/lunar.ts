@@ -21,7 +21,7 @@ export async function fetchLiveProducts(): Promise<LunarProduct[]> {
           price: p.price * 100, // assuming backend returns decimal
           formattedPrice: `${p.currency === 'USD' ? '$' : p.currency} ${p.price}`,
           description: p.desc,
-          imageUrl: p.img || 'https://placehold.co/600x400/e9c176/412d00?text=' + encodeURIComponent(p.title)
+          imageUrl: (p.img || 'https://placehold.co/600x400/e9c176/412d00?text=' + encodeURIComponent(p.title)).replace('http://127.0.0.1:8000', '').replace('http://localhost:8000', '')
         }));
       }
     }

@@ -16,11 +16,21 @@ class SetLocale
 	 */
 	public function handle(Request $request, Closure $next)
 	{
-		if( env( 'SHOP_MULTILOCALE' ) && ( $locale = $request->segment( 1 ) ) !== null
-			&& preg_match( '/^[a-zA-Z]{2}(\_[a-zA-Z]{2})?$/', $locale )
+		$locale = null;
+
+		if (env('SHOP_MULTILOCALE') && ($requestLocale = $request->segment(1)) !== null
+			&& preg_match('/^[a-zA-Z]{2}(\_[a-zA-Z]{2})?$/', $requestLocale)
 		) {
-			app()->setLocale( $locale );
+			$locale = $requestLocale;
+		} elseif ($request->session()->has('locale')) {
+			$locale = $request->session()->get('locale');
 		}
+
+		if (! $locale) {
+			$locale = config('app.locale', 'zh_CN');
+		}
+
+		app()->setLocale($locale);
 
 		return $next($request);
 	}

@@ -1,5 +1,88 @@
 {
   "Index": {
-    "title": "From Intake to Delivery"
+    "title": "From Intake to Delivery",
+    "header": {
+      "brand": "Zon Bumijaya",
+      "nav": {
+        "whoWeAre": "Who We Are",
+        "products": "The Collection",
+        "process": "The Process",
+        "store": "STORE"
+      },
+      "enterStore": "Enter Store"
+    },
+    "hero": {
+      "badge": "Crafting since 1994",
+      "titleLine1": "The Master's",
+      "titleLine2": "Cut.",
+      "cta": "Enter Store"
+    },
+    "about": {
+      "title": "Raw nature meets industrial precision.",
+      "description1": "For three decades, Zon Bumijaya has redefined timber manufacturing. We don't just cut wood; we engineer structural perfection using state-of-the-art CNC machinery to maximize yield and eliminate waste.",
+      "description2": "From heavy-duty solid wood pallets to architectural laminated beams, our products form the invisible backbone of global supply chains."
+    },
+    "collection": {
+      "title": "The Collection",
+      "viewDirectory": "View Live Directory"
+    },
+    "process": {
+      "title": "The Process"
+    },
+    "inquiries": {
+      "title": "Inquiries",
+      "faq1Question": "What types of timber do you process?",
+      "faq1Answer": "We specialize in processing various hardwoods and softwoods suitable for industrial applications, including our core products: solid wood pallets, laminated wood, and finger joints.",
+      "faq2Question": "Do you offer custom sizing?",
+      "faq2Answer": "Yes, our state-of-the-art CNC machinery allows us to cut and size timber to your exact operational specifications with minimal waste.",
+      "faq3Question": "Where do you deliver?",
+      "faq3Answer": "We manage industrial-scale shipping globally, with a strong focus on Malaysia and the broader Southeast Asian region."
+    },
+    "footer": {
+      "navigation": "Navigation",
+      "contact": "Contact",
+      "description": "A meticulous process ensuring industrial-scale precision and artisanal quality for every piece of timber."
+    }
+  },
+  "Shop": {
+    "header": {
+      "badge": "Lunar PHP Storefront"
+    },
+    "hero": {
+      "title": "Timber Catalog",
+      "description": "Explore our premium structural timber and pallets."
+    },
+    "filters": {
+      "grades": {
+        "all": "All Grades",
+        "structural": "Structural (S1/S2)",
+        "appearance": "Appearance (A/B)"
+      },
+      "sort": {
+        "default": "Sort by Default",
+        "priceAsc": "Price: Low to High",
+        "priceDesc": "Price: High to Low"
+      }
+    },
+    "empty": {
+      "title": "No Products Found",
+      "description": "Could not fetch products from Lunar."
+    },
+    "product": {
+      "details": "Details",
+      "back": "Back to Catalog",
+      "unit": "Unit (Wholesale)",
+      "description": "Description",
+      "specs": {
+        "title": "Technical Specifications",
+        "grade": "Grade",
+        "gradeValue": "Premium Structural",
+        "moisture": "Moisture Content",
+        "moistureValue": "< 12% (Kiln Dried)",
+        "treatment": "Treatment",
+        "treatmentValue": "Heat Treated (ISPM 15)"
+      },
+      "cta": "Add to Quote / Cart"
+    }
   }
 }

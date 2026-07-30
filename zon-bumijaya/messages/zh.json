@@ -1,1 +1,89 @@
-{}
+{
+  "Index": {
+    "title": "从原料到交付",
+    "header": {
+      "brand": "Zon Bumijaya",
+      "nav": {
+        "whoWeAre": "关于我们",
+        "products": "产品系列",
+        "process": "工艺流程",
+        "store": "商店"
+      },
+      "enterStore": "进入商店"
+    },
+    "hero": {
+      "badge": "自 1994 年起精工匠作",
+      "titleLine1": "匠师的",
+      "titleLine2": "切割。",
+      "cta": "进入商店"
+    },
+    "about": {
+      "title": "自然之美与工业精度完美融合。",
+      "description1": "三十年来，Zon Bumijaya 重塑了木材制造方式。我们不仅仅是在切木头，而是运用先进的 CNC 设备，将木材制造成高精度结构件，最大化利用率并减少浪费。",
+      "description2": "从重载实木托盘到建筑级层压木梁，我们的产品构成了全球供应链中看不见的支撑骨架。"
+    },
+    "collection": {
+      "title": "产品系列",
+      "viewDirectory": "查看实时目录"
+    },
+    "process": {
+      "title": "工艺流程"
+    },
+    "inquiries": {
+      "title": "咨询问题",
+      "faq1Question": "您加工哪些类型的木材？",
+      "faq1Answer": "我们专注于加工各种适用于工业应用的硬木和软木，包括我们的核心产品：实木托盘、层压木和指接木。",
+      "faq2Question": "您提供定制尺寸吗？",
+      "faq2Answer": "是的，我们先进的 CNC 设备可以根据您的精确规格切割和定制木材，同时将浪费降到最低。",
+      "faq3Question": "您主要发往哪里？",
+      "faq3Answer": "我们负责全球范围内的工业级运输，尤其重点覆盖马来西亚及更广泛的东南亚地区。"
+    },
+    "footer": {
+      "navigation": "导航",
+      "contact": "联系方式",
+      "description": "一套严谨的工艺流程，确保每一件木材都具备工业级精度与匠心品质。"
+    }
+  },
+  "Shop": {
+    "header": {
+      "badge": "Lunar PHP 商城前台"
+    },
+    "hero": {
+      "title": "木材目录",
+      "description": "浏览我们的高端结构木材和托盘。"
+    },
+    "filters": {
+      "grades": {
+        "all": "全部等级",
+        "structural": "结构级 (S1/S2)",
+        "appearance": "外观级 (A/B)"
+      },
+      "sort": {
+        "default": "默认排序",
+        "priceAsc": "价格：从低到高",
+        "priceDesc": "价格：从高到低"
+      }
+    },
+    "empty": {
+      "title": "未找到产品",
+      "description": "无法从 Lunar 获取产品。"
+    },
+    "product": {
+      "details": "详情",
+      "back": "返回目录",
+      "unit": "单位（批发）",
+      "description": "描述",
+      "specs": {
+        "title": "技术规格",
+        "grade": "等级",
+        "gradeValue": "高端结构级",
+        "moisture": "含水率",
+        "moistureValue": "< 12%（窑干）",
+        "treatment": "处理方式",
+        "treatmentValue": "热处理（ISPM 15）"
+      },
+      "cta": "添加到报价 / 购物车"
+    }
+  }
+}
+

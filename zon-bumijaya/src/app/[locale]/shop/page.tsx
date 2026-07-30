@@ -1,8 +1,10 @@
 import { fetchLiveProducts } from '@/lib/api/lunar';
-import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
-export default async function ShopDemoPage() {
+export default async function ShopDemoPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Shop' });
   const products = await fetchLiveProducts();
 
   return (
@@ -22,31 +24,31 @@ export default async function ShopDemoPage() {
       <main className="max-w-container-max mx-auto px-gutter pt-16">
         <div className="mb-16 flex flex-col md:flex-row justify-between items-end">
           <div>
-            <h1 className="font-display text-headline-xl text-white mb-4">Timber Catalog</h1>
+            <h1 className="font-display text-headline-xl text-white mb-4">{t('hero.title')}</h1>
             <p className="font-body text-on-surface-variant max-w-2xl text-lg">
-              Explore our premium structural timber and pallets. 
+              {t('hero.description')}
             </p>
           </div>
           
           {/* Mock filters for B2B */}
           <div className="mt-8 md:mt-0 flex gap-4">
             <select className="bg-surface-variant border border-white/10 text-white font-body py-2 px-4 rounded hover:border-primary transition-colors outline-none focus:border-primary">
-              <option>All Grades</option>
-              <option>Structural (S1/S2)</option>
-              <option>Appearance (A/B)</option>
+              <option>{t('filters.grades.all')}</option>
+              <option>{t('filters.grades.structural')}</option>
+              <option>{t('filters.grades.appearance')}</option>
             </select>
             <select className="bg-surface-variant border border-white/10 text-white font-body py-2 px-4 rounded hover:border-primary transition-colors outline-none focus:border-primary">
-              <option>Sort by Default</option>
-              <option>Price: Low to High</option>
-              <option>Price: High to Low</option>
+              <option>{t('filters.sort.default')}</option>
+              <option>{t('filters.sort.priceAsc')}</option>
+              <option>{t('filters.sort.priceDesc')}</option>
             </select>
           </div>
         </div>
 
         {products.length === 0 ? (
           <div className="bg-surface-variant p-12 text-center border border-white/5">
-            <h3 className="font-display text-2xl text-white mb-2">No Products Found</h3>
-            <p className="font-body text-on-surface-variant">Could not fetch products from Lunar.</p>
+            <h3 className="font-display text-2xl text-white mb-2">{t('empty.title')}</h3>
+            <p className="font-body text-on-surface-variant">{t('empty.description')}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -83,7 +85,7 @@ export default async function ShopDemoPage() {
                       </span>
                     </div>
                     <button className="bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-on-primary transition-colors text-xs font-body uppercase tracking-widest px-4 py-2 rounded">
-                      Details
+                      {t('product.details')}
                     </button>
                   </div>
                 </div>

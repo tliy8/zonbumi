@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'welcome' => '欢迎',
+    'dashboard' => '仪表盘',
+    'customers' => '客户',
+    'products' => '产品',
+    'orders' => '订单',
+    'settings' => '设置',
+    'save' => '保存',
+    'create' => '创建',
+    'edit' => '编辑',
+    'delete' => '删除',
+    'view' => '查看',
+    'search' => '搜索',
+    'submit' => '提交',
+    'cancel' => '取消',
+    'back' => '返回',
+    'language' => '语言',
+    'name' => '名称',
+    'email' => '电子邮件',
+    'status' => '状态',
+    'active' => '启用',
+    'inactive' => '停用',
+    'enabled' => '已启用',
+    'disabled' => '已停用',
+];

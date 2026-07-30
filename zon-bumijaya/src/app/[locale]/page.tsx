@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -217,18 +218,25 @@ export default function HomePage() {
       <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-on-background/5 py-4' : 'bg-transparent py-8'}`}>
         <div className="max-w-container-max mx-auto px-gutter flex justify-between items-center">
           <div className="font-display text-primary text-headline-md tracking-tighter mix-blend-difference">
-            Zon Bumijaya
+            {t('header.brand')}
           </div>
           <nav className="hidden md:flex gap-12 items-center font-body uppercase text-[11px] tracking-[0.2em] font-semibold text-on-background">
-            {['Who We Are', 'Products', 'Process'].map((item) => (
-              <Link key={item} href={item === 'Process' ? '/process' : `#${item.toLowerCase().replace(/ /g, '-')}`} className="hover:text-primary transition-colors">
-                {item}
+            {[
+              { key: 'whoWeAre', href: '#who-we-are' },
+              { key: 'products', href: '#products' },
+              { key: 'process', href: '/process' }
+            ].map((item) => (
+              <Link key={item.key} href={item.href} className="hover:text-primary transition-colors">
+                {t(`header.nav.${item.key}`)}
               </Link>
             ))}
             <a href="http://localhost:8000" className="text-primary hover:text-white transition-colors font-bold flex items-center gap-1 border border-primary/30 px-3 py-1 rounded-full">
-              STORE
+              {t('header.nav.store')}
             </a>
-            <ThemeToggle />
+            <div className="flex items-center gap-3">
+              <LocaleSwitcher />
+              <ThemeToggle />
+            </div>
           </nav>
         </div>
       </header>
@@ -244,19 +252,19 @@ export default function HomePage() {
           <div className="z-10 w-full max-w-container-max mx-auto flex flex-col justify-center h-full pt-20" style={{ perspective: 1000 }}>
             <div className="mb-4 overflow-hidden">
               <div className="hero-badge inline-block">
-                <span className="font-body text-primary uppercase tracking-[0.3em] text-xs font-bold border-b border-primary/30 pb-2">Crafting since 1994</span>
+                <span className="font-body text-primary uppercase tracking-[0.3em] text-xs font-bold border-b border-primary/30 pb-2">{t('hero.badge')}</span>
               </div>
             </div>
             
             <h1 className="font-display text-[12vw] md:text-[8vw] text-white leading-[0.9] tracking-tighter w-[120%] -ml-[5px]">
-              <div className="overflow-hidden p-1 -m-1"><div className="hero-text-line">The Master's</div></div>
-              <div className="overflow-hidden p-1 -m-1"><div className="hero-text-line text-primary italic">Cut.</div></div>
+              <div className="overflow-hidden p-1 -m-1"><div className="hero-text-line">{t('hero.titleLine1')}</div></div>
+              <div className="overflow-hidden p-1 -m-1"><div className="hero-text-line text-primary italic">{t('hero.titleLine2')}</div></div>
             </h1>
             
             <div className="hero-button absolute bottom-16 right-gutter flex gap-6">
               <a href="http://localhost:8000">
                 <MagneticButton className="bg-primary text-on-primary font-body uppercase text-[10px] tracking-widest px-8 py-5 rounded-full hover:bg-gold-muted flex items-center gap-2 shadow-[0_0_30px_rgba(233,193,118,0.3)]">
-                  Enter Store
+                  {t('hero.cta')}
                 </MagneticButton>
               </a>
             </div>
@@ -284,13 +292,13 @@ export default function HomePage() {
               
               <div className="md:col-span-6 md:col-start-7 pt-12 md:pt-0">
                 <h2 className="font-display text-headline-xl text-white mb-8 reveal-up">
-                  Raw nature meets <br /><span className="text-primary italic">industrial precision.</span>
+                  {t('about.title')}
                 </h2>
                 <p className="font-body text-on-surface-variant text-lg leading-relaxed mb-6 reveal-up">
-                  For three decades, Zon Bumijaya has redefined timber manufacturing. We don't just cut wood; we engineer structural perfection using state-of-the-art CNC machinery to maximize yield and eliminate waste.
+                  {t('about.description1')}
                 </p>
                 <p className="font-body text-on-surface-variant text-lg leading-relaxed reveal-up">
-                  From heavy-duty solid wood pallets to architectural laminated beams, our products form the invisible backbone of global supply chains.
+                  {t('about.description2')}
                 </p>
               </div>
             </div>
@@ -303,8 +311,8 @@ export default function HomePage() {
           
           <div className="max-w-container-max mx-auto relative z-10">
             <div className="flex justify-between items-end mb-16 border-b border-white/10 pb-8 reveal-up">
-              <h2 className="font-display text-headline-xl text-white">The Collection</h2>
-              <a href="http://localhost:8000" className="text-primary font-body uppercase text-xs tracking-widest hover:text-white transition-colors">View Live Directory</a>
+              <h2 className="font-display text-headline-xl text-white">{t('collection.title')}</h2>
+              <a href="http://localhost:8000" className="text-primary font-body uppercase text-xs tracking-widest hover:text-white transition-colors">{t('collection.viewDirectory')}</a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -326,7 +334,7 @@ export default function HomePage() {
         <section id="how-we-work" ref={horizontalScrollRef} className="h-screen relative bg-background overflow-hidden">
           <div className="h-full flex flex-col justify-center px-gutter pt-20 pb-20">
              <div className="mb-12 shrink-0">
-               <span className="font-body text-primary uppercase tracking-[0.3em] text-xs font-bold">The Process</span>
+               <span className="font-body text-primary uppercase tracking-[0.3em] text-xs font-bold">{t('process.title')}</span>
              </div>
              
              {/* The Track that moves left */}
@@ -359,12 +367,12 @@ export default function HomePage() {
         {/* FAQ Accordion */}
         <section className="py-[150px] px-gutter bg-surface-dim border-t border-white/5 relative z-10">
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-display text-headline-xl text-white mb-16 text-center reveal-up">Inquiries</h2>
+            <h2 className="font-display text-headline-xl text-white mb-16 text-center reveal-up">{t('inquiries.title')}</h2>
             <div className="space-y-2 reveal-up">
               {[
-                { q: "What types of timber do you process?", a: "We specialize in processing various hardwoods and softwoods suitable for industrial applications, including our core products: solid wood pallets, laminated wood, and finger joints." },
-                { q: "Do you offer custom sizing?", a: "Yes, our state-of-the-art CNC machinery allows us to cut and size timber to your exact operational specifications with minimal waste." },
-                { q: "Where do you deliver?", a: "We manage industrial-scale shipping globally, with a strong focus on Malaysia and the broader Southeast Asian region." }
+                { q: t('inquiries.faq1Question'), a: t('inquiries.faq1Answer') },
+                { q: t('inquiries.faq2Question'), a: t('inquiries.faq2Answer') },
+                { q: t('inquiries.faq3Question'), a: t('inquiries.faq3Answer') }
               ].map((faq, i) => (
                 <div key={i} className="border-b border-white/10 overflow-hidden">
                   <button onClick={() => toggleFaq(i)} className="w-full py-8 flex justify-between items-center text-left group">
@@ -394,14 +402,14 @@ export default function HomePage() {
           <div className="col-span-1 md:col-span-2">
             <h2 className="font-display text-4xl text-primary mb-8 italic">Zon Bumijaya</h2>
             <p className="font-body text-on-surface-variant text-sm max-w-sm mb-12">
-              A meticulous process ensuring industrial-scale precision and artisanal quality for every piece of timber.
+              {t('footer.description')}
             </p>
             <p className="font-body text-white/30 text-xs">
               © 2024 Zon Bumijaya Enterprise. SSM: 202003035274.
             </p>
           </div>
           <div>
-            <h4 className="font-body uppercase text-[10px] text-white tracking-[0.2em] mb-8">Navigation</h4>
+            <h4 className="font-body uppercase text-[10px] text-white tracking-[0.2em] mb-8">{t('footer.navigation')}</h4>
             <ul className="font-body text-on-surface-variant space-y-4 text-sm">
               <li><Link href="#who-we-are" className="hover:text-primary transition-colors">Who We Are</Link></li>
               <li><Link href="#products" className="hover:text-primary transition-colors">The Collection</Link></li>
@@ -409,7 +417,7 @@ export default function HomePage() {
             </ul>
           </div>
           <div>
-             <h4 className="font-body uppercase text-[10px] text-white tracking-[0.2em] mb-8">Contact</h4>
+             <h4 className="font-body uppercase text-[10px] text-white tracking-[0.2em] mb-8">{t('footer.contact')}</h4>
              <ul className="font-body text-on-surface-variant space-y-4 text-sm">
                <li>saleszonbumi@gmail.com</li>
                <li>+60 11-3651 7252</li>
