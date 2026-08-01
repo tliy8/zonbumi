@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "../globals.css";
-import {NextIntlClientProvider} from 'next-intl';
-import {getMessages} from 'next-intl/server';
-import {notFound} from 'next/navigation';
-import {routing} from '@/i18n/routing';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { CartProvider } from "@/context/CartContext";
+import { Header } from "@/components/Header";
+
+import { AuthProvider } from "@/context/AuthContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,11 +22,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Zon Bumijaya Enterprise",
-  description: "Timber supply, processing, and delivery company based in Johor Bahru, Malaysia.",
+  title: "ZonBumi Frozen Food | Cold-Chain E-Commerce Malaysia",
+  description: "Malaysia's premier frozen food online store with dedicated -18°C refrigerated delivery. Premium meats, handmade dim sum, fresh seafood & ready meals.",
 };
-
-import { ThemeProvider } from "@/components/ThemeProvider";
 
 export default async function RootLayout({
   children,
@@ -43,10 +46,17 @@ export default async function RootLayout({
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col font-body bg-background text-on-background transition-colors duration-300">
+      <body className="min-h-full flex flex-col font-body bg-[#0b0e14] text-gray-100 transition-colors duration-300">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-            {children}
+            <AuthProvider>
+              <CartProvider>
+                <Header />
+                <div className="flex-1">
+                  {children}
+                </div>
+              </CartProvider>
+            </AuthProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

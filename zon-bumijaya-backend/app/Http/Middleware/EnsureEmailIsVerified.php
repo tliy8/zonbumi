@@ -23,19 +23,9 @@ class EnsureEmailIsVerified
             ($request->user() instanceof MustVerifyEmail &&
             ! $request->user()->hasVerifiedEmail())
         ) {
-            $params = [];
-
-            if( env( 'SHOP_MULTILOCALE' ) ) {
-                $params['locale'] = $request->route( 'locale', $request->input( 'locale', app()->getLocale() ) );
-            }
-
-            if( env( 'SHOP_MULTISHOP' ) ) {
-                $params['site'] = $request->route( 'site', $request->input( 'site', config( 'shop.mshop.locale.site', 'default' ) ) );
-            }
-
             return $request->expectsJson()
                 ? abort(403, 'Your email address is not verified.')
-                : Redirect::guest(airoute($redirectToRoute ?: 'verification.notice', $params));
+                : Redirect::guest(route($redirectToRoute ?: 'verification.notice'));
         }
 
         return $next($request);

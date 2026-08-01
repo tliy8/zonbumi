@@ -7,8 +7,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Lunar\Models\Customer;
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -21,7 +22,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
-        'siteid',
     ];
 
     /**
@@ -42,4 +42,17 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * The Lunar customers linked to this user via the lunar_customer_user pivot.
+     */
+    public function customers()
+    {
+        return $this->belongsToMany(
+            Customer::class,
+            'lunar_customer_user',
+            'user_id',
+            'customer_id'
+        );
+    }
 }
