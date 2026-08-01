@@ -1,6 +1,7 @@
 import { fetchLiveProducts } from '@/lib/api/lunar';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import ShopHeader from './ShopHeader';
 
 export default async function ShopDemoPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -9,17 +10,7 @@ export default async function ShopDemoPage({ params }: { params: Promise<{ local
 
   return (
     <div className="min-h-screen bg-background text-on-background pb-24">
-      {/* Simple Header */}
-      <header className="bg-surface-variant py-8 px-gutter border-b border-white/5">
-        <div className="max-w-container-max mx-auto flex justify-between items-center">
-          <Link href="/" className="font-display text-primary text-headline-md tracking-tighter hover:text-white transition-colors">
-            Zon Bumijaya
-          </Link>
-          <span className="font-body text-xs uppercase tracking-widest text-primary border border-primary/30 px-3 py-1 rounded-full">
-            Lunar PHP Storefront
-          </span>
-        </div>
-      </header>
+      <ShopHeader />
 
       <main className="max-w-container-max mx-auto px-gutter pt-16">
         <div className="mb-16 flex flex-col md:flex-row justify-between items-end">

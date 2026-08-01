@@ -1,47 +1,73 @@
 {
   "Index": {
-    "title": "From Intake to Delivery",
+    "title": "Zon Bumijaya | Premium Timber & Industrial Pallets",
     "header": {
       "brand": "Zon Bumijaya",
       "nav": {
-        "whoWeAre": "Who We Are",
-        "products": "The Collection",
-        "process": "The Process",
-        "store": "STORE"
+        "whoWeAre": "About Us",
+        "products": "Products",
+        "process": "Manufacturing Process",
+        "store": "STORE",
+        "contact": "Contact"
       },
-      "enterStore": "Enter Store"
+      "quote": "Request Quotation"
     },
     "hero": {
-      "badge": "Crafting since 1994",
-      "titleLine1": "The Master's",
-      "titleLine2": "Cut.",
-      "cta": "Enter Store"
+      "badge": "Johor, Malaysia",
+      "titleLine1": "Premium Timber",
+      "titleLine2": "& Industrial Pallets.",
+      "description": "Supplying high-grade finger-joint wood, custom pallets, and durable laminates for factories and construction projects across Malaysia.",
+      "cta": "WhatsApp for Quote"
     },
     "about": {
-      "title": "Raw nature meets industrial precision.",
-      "description1": "For three decades, Zon Bumijaya has redefined timber manufacturing. We don't just cut wood; we engineer structural perfection using state-of-the-art CNC machinery to maximize yield and eliminate waste.",
-      "description2": "From heavy-duty solid wood pallets to architectural laminated beams, our products form the invisible backbone of global supply chains."
+      "title": "Solid Foundations, Built to Last.",
+      "description1": "Since 1994, Zon Bumijaya has been a trusted supplier for Malaysian contractors and factories. We focus on reliability, quality materials, and timely delivery from our Ulu Tiram facility.",
+      "description2": "From heavy-duty solid wood pallets to high-grade finger-joint timber, we provide the consistent materials your projects need to stay on schedule."
     },
     "collection": {
-      "title": "The Collection",
-      "viewDirectory": "View Live Directory"
+      "title": "Our Core Products",
+      "viewDirectory": "View Live Inventory"
     },
     "process": {
-      "title": "The Process"
+      "title": "Manufacturing Process",
+      "steps": {
+        "1": {
+          "title": "Material Sourcing",
+          "desc": "Strict moisture and density checks on all incoming raw timber."
+        },
+        "2": {
+          "title": "Precision Milling",
+          "desc": "Heavy-duty cutting and jointing using advanced CNC machinery."
+        },
+        "3": {
+          "title": "Quality Inspection",
+          "desc": "Ensuring load capacity, structural integrity, and straightness."
+        },
+        "4": {
+          "title": "Site Delivery",
+          "desc": "Efficient logistics straight to your factory or construction site."
+        }
+      }
     },
     "inquiries": {
-      "title": "Inquiries",
+      "title": "Get a Quotation",
+      "form": {
+        "name": "Your Name",
+        "company": "Company Name",
+        "requirements": "Project Requirements (e.g., 500x Pallets)",
+        "submit": "Send via WhatsApp"
+      },
       "faq1Question": "What types of timber do you process?",
       "faq1Answer": "We specialize in processing various hardwoods and softwoods suitable for industrial applications, including our core products: solid wood pallets, laminated wood, and finger joints.",
       "faq2Question": "Do you offer custom sizing?",
-      "faq2Answer": "Yes, our state-of-the-art CNC machinery allows us to cut and size timber to your exact operational specifications with minimal waste.",
-      "faq3Question": "Where do you deliver?",
-      "faq3Answer": "We manage industrial-scale shipping globally, with a strong focus on Malaysia and the broader Southeast Asian region."
+      "faq2Answer": "Yes, our state-of-the-art machinery allows us to cut and size timber to your exact operational specifications with minimal waste.",
+      "faq3Question": "What is the minimum order quantity (MOQ)?",
+      "faq3Answer": "Our MOQ depends on the product and custom dimensions. Please request a quotation and our team will get back to you with exact figures."
     },
     "footer": {
       "navigation": "Navigation",
       "contact": "Contact",
-      "description": "A meticulous process ensuring industrial-scale precision and artisanal quality for every piece of timber."
+      "description": "Supplying reliable, high-grade timber and pallets to the Malaysian industrial sector since 1994."
     }
   },
   "Shop": {

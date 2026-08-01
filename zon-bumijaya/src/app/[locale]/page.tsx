@@ -168,38 +168,22 @@ export default function HomePage() {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     
-    // Fetch live products from Aimeos JSON API
-    fetch('http://localhost:8000/jsonapi/product?include=media,text')
+    // Fetch live products from Lunar API
+    fetch('http://localhost:8000/api/products')
       .then(res => res.json())
-      .then(data => {
-        if (data && data.data) {
-          const liveProducts = data.data.map((item: any) => {
-            // Find related media and text from included relationships
-            const mediaIds = item.relationships?.media?.data?.map((m: any) => m.id) || [];
-            const textIds = item.relationships?.text?.data?.map((t: any) => t.id) || [];
-            
-            let img = '/hero_timber.png'; // default fallback
-            let desc = 'Premium Industrial Timber';
-            
-            if (data.included) {
-              const media = data.included.find((inc: any) => inc.type === 'media' && mediaIds.includes(inc.id));
-              if (media && media.attributes) img = media.attributes['media.url'];
-              
-              const text = data.included.find((inc: any) => inc.type === 'text' && textIds.includes(inc.id));
-              if (text && text.attributes) desc = text.attributes['text.content'];
-            }
-            
-            return {
-              id: item.id,
-              title: item.attributes['product.label'],
-              desc: desc,
-              img: img
-            };
-          });
-          if (liveProducts.length > 0) setProducts(liveProducts);
+      .then(json => {
+        if (json.data && json.data.length > 0) {
+          const liveProducts = json.data.slice(0, 3).map((p: any) => ({
+            id: p.id,
+            title: p.title,
+            desc: p.desc,
+            img: (p.img || 'https://placehold.co/600x400/e9c176/412d00?text=' + encodeURIComponent(p.title)).replace('http://127.0.0.1:8000', '').replace('http://localhost:8000', ''),
+            slug: p.slug
+          }));
+          setProducts(liveProducts);
         }
       })
-      .catch(err => console.error("Aimeos fetch error:", err));
+      .catch(err => console.error("Lunar fetch error:", err));
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -224,14 +208,17 @@ export default function HomePage() {
             {[
               { key: 'whoWeAre', href: '#who-we-are' },
               { key: 'products', href: '#products' },
-              { key: 'process', href: '/process' }
+              { key: 'process', href: '#process' }
             ].map((item) => (
               <Link key={item.key} href={item.href} className="hover:text-primary transition-colors">
                 {t(`header.nav.${item.key}`)}
               </Link>
             ))}
-            <a href="http://localhost:8000" className="text-primary hover:text-white transition-colors font-bold flex items-center gap-1 border border-primary/30 px-3 py-1 rounded-full">
+            <Link href="/shop" className="text-white hover:text-primary transition-colors font-bold">
               {t('header.nav.store')}
+            </Link>
+            <a href="#quote" className="bg-primary text-on-primary font-bold px-4 py-2 rounded-full hover:bg-gold-muted transition-colors">
+              {t('header.quote')}
             </a>
             <div className="flex items-center gap-3">
               <LocaleSwitcher />
@@ -256,13 +243,19 @@ export default function HomePage() {
               </div>
             </div>
             
-            <h1 className="font-display text-[12vw] md:text-[8vw] text-white leading-[0.9] tracking-tighter w-[120%] -ml-[5px]">
+            <h1 className="font-display text-[12vw] md:text-[7vw] text-white leading-[0.95] tracking-tighter w-full max-w-5xl -ml-[5px] mb-6">
               <div className="overflow-hidden p-1 -m-1"><div className="hero-text-line">{t('hero.titleLine1')}</div></div>
-              <div className="overflow-hidden p-1 -m-1"><div className="hero-text-line text-primary italic">{t('hero.titleLine2')}</div></div>
+              <div className="overflow-hidden p-1 -m-1 pb-4"><div className="hero-text-line text-primary italic">{t('hero.titleLine2')}</div></div>
             </h1>
             
+            <div className="hero-button overflow-hidden mb-12">
+              <p className="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed">
+                {t('hero.description')}
+              </p>
+            </div>
+            
             <div className="hero-button absolute bottom-16 right-gutter flex gap-6">
-              <a href="http://localhost:8000">
+              <a href="https://wa.me/601136517252" target="_blank" rel="noopener noreferrer">
                 <MagneticButton className="bg-primary text-on-primary font-body uppercase text-[10px] tracking-widest px-8 py-5 rounded-full hover:bg-gold-muted flex items-center gap-2 shadow-[0_0_30px_rgba(233,193,118,0.3)]">
                   {t('hero.cta')}
                 </MagneticButton>
@@ -317,29 +310,29 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {products.map((product, idx) => (
-                <a key={product.id || idx} href={`http://localhost:8000/shop`} className="group cursor-pointer block reveal-up">
+                <Link key={product.id || idx} href={product.slug ? `/en/shop/${product.slug}` : `/en/shop`} className="group cursor-pointer block reveal-up">
                   <div className="aspect-[4/5] relative overflow-hidden mb-6 bg-background">
                     <Image src={product.img} alt={product.title} fill className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110" unoptimized={true} />
                     <div className="absolute inset-0 border border-white/0 group-hover:border-primary/50 transition-colors duration-500 m-4"></div>
                   </div>
                   <h3 className="font-display text-2xl text-white mb-2">{product.title}</h3>
                   <p className="font-body text-sm text-on-surface-variant uppercase tracking-widest line-clamp-2">{product.desc}</p>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
         {/* Sticky Horizontal Timeline - True Conveyor Belt via ScrollTrigger */}
-        <section id="how-we-work" ref={horizontalScrollRef} className="h-screen relative bg-background overflow-hidden">
+        <section id="process" ref={horizontalScrollRef} className="h-screen relative bg-background overflow-hidden">
           <div className="h-full flex flex-col justify-center px-gutter pt-20 pb-20">
              <div className="mb-12 shrink-0">
-               <span className="font-body text-primary uppercase tracking-[0.3em] text-xs font-bold">{t('process.title')}</span>
+               <h2 className="font-display text-headline-xl text-white">{t('process.title')}</h2>
              </div>
              
              {/* The Track that moves left */}
              <div ref={horizontalWrapRef} className="flex gap-24 items-center h-full w-max">
-                {[1, 2, 3, 4, 5, 6, 7].map((step) => {
+                {[1, 2, 3, 4].map((step) => {
                   const images = ['/hero_timber.png', '/solid_pallet.png', '/laminated_wood.png', '/finger_joint.png'];
                   const stepImage = images[(step - 1) % images.length];
 
@@ -349,9 +342,9 @@ export default function HomePage() {
                         {step}
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-display text-5xl md:text-7xl text-on-background mb-6 mt-12">Phase {step}</h3>
-                        <p className="font-body text-on-surface-variant text-xl md:text-2xl leading-relaxed max-w-lg">
-                          Meticulous industrial grading and precision cutting tailored to client specifications. Every millimetre accounted for before proceeding down the line.
+                        <h3 className="font-display text-4xl md:text-5xl text-on-background mb-6 mt-12">{t(`process.steps.${step}.title`)}</h3>
+                        <p className="font-body text-on-surface-variant text-lg md:text-xl leading-relaxed max-w-lg">
+                          {t(`process.steps.${step}.desc`)}
                         </p>
                       </div>
                       <div className="flex-1 w-full aspect-video relative overflow-hidden bg-surface-variant/30 hidden md:block">
@@ -364,11 +357,43 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FAQ Accordion */}
-        <section className="py-[150px] px-gutter bg-surface-dim border-t border-white/5 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="font-display text-headline-xl text-white mb-16 text-center reveal-up">{t('inquiries.title')}</h2>
-            <div className="space-y-2 reveal-up">
+        {/* Quotation & FAQ */}
+        <section id="quote" className="py-[150px] px-gutter bg-surface-dim border-t border-white/5 relative z-10">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+            
+            {/* Quotation Form (WhatsApp Redirect) */}
+            <div className="reveal-up">
+              <h2 className="font-display text-headline-lg text-white mb-8">{t('inquiries.title')}</h2>
+              <form 
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const formData = new FormData(e.currentTarget);
+                  const msg = `Hi Zon Bumijaya, I would like a quotation.\n\nName: ${formData.get('name')}\nCompany: ${formData.get('company')}\nRequirements: ${formData.get('reqs')}`;
+                  window.open(`https://wa.me/601136517252?text=${encodeURIComponent(msg)}`, '_blank');
+                }}
+                className="space-y-6"
+              >
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-on-surface-variant mb-2">{t('inquiries.form.name')}</label>
+                  <input name="name" required className="w-full bg-background border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" />
+                </div>
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-on-surface-variant mb-2">{t('inquiries.form.company')}</label>
+                  <input name="company" className="w-full bg-background border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" />
+                </div>
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-on-surface-variant mb-2">{t('inquiries.form.requirements')}</label>
+                  <textarea name="reqs" required rows={4} className="w-full bg-background border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"></textarea>
+                </div>
+                <button type="submit" className="w-full bg-primary text-on-primary font-bold uppercase tracking-widest py-4 hover:bg-gold-muted transition-colors">
+                  {t('inquiries.form.submit')}
+                </button>
+              </form>
+            </div>
+
+            {/* FAQ Accordion */}
+            <div className="reveal-up lg:mt-8">
+              <div className="space-y-2">
               {[
                 { q: t('inquiries.faq1Question'), a: t('inquiries.faq1Answer') },
                 { q: t('inquiries.faq2Question'), a: t('inquiries.faq2Answer') },
@@ -393,6 +418,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+        </div>
         </section>
       </main>
 

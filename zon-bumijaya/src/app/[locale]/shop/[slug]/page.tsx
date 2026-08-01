@@ -2,6 +2,8 @@ import { fetchProductBySku } from '@/lib/api/lunar';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import AddToCartButton from './AddToCartButton';
+import ProductGallery from './ProductGallery';
 
 interface ProductPageProps {
   params: {
@@ -35,27 +37,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <main className="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-16">
         {/* Product Images */}
-        <div className="flex flex-col gap-4">
-          <div className="aspect-[4/3] relative overflow-hidden bg-surface-variant border border-white/5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src={product.imageUrl} 
-              alt={product.name} 
-              className="w-full h-full object-cover"
-            />
-          </div>
-          {/* Thumbnails mockup */}
-          <div className="grid grid-cols-4 gap-4">
-             <div className="aspect-square bg-surface-variant border border-primary overflow-hidden opacity-100 cursor-pointer">
-                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                 <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
-             </div>
-             <div className="aspect-square bg-surface-variant border border-white/5 overflow-hidden opacity-50 cursor-pointer hover:opacity-100 transition-opacity">
-                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                 <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
-             </div>
-          </div>
-        </div>
+        <ProductGallery images={product.images && product.images.length > 0 ? product.images : [product.imageUrl]} productName={product.name} />
 
         {/* Product Info */}
         <div className="flex flex-col">
@@ -95,17 +77,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           </div>
 
-          {/* Add to Cart (Mock) */}
-          <div className="mt-auto flex gap-4">
-            <div className="flex bg-surface-variant border border-white/20 rounded">
-              <button className="px-4 py-3 text-white hover:text-primary transition-colors">-</button>
-              <input type="number" defaultValue={10} className="w-16 bg-transparent text-center font-display text-xl text-white outline-none" />
-              <button className="px-4 py-3 text-white hover:text-primary transition-colors">+</button>
-            </div>
-            <button className="flex-1 bg-primary text-on-primary font-body uppercase tracking-widest px-8 py-4 rounded hover:bg-primary/90 transition-colors">
-              {t('product.cta')}
-            </button>
-          </div>
+          {/* Add to Cart */}
+          <AddToCartButton variantId={product.variant_id} ctaText={t('product.cta')} />
         </div>
       </main>
     </div>

@@ -10,8 +10,19 @@ use Lunar\Models\Product;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
+
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [AuthController::class, 'me']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+    
+    Route::get('/cart', [CartController::class, 'index']);
+    Route::post('/cart/add', [CartController::class, 'add']);
+    Route::post('/checkout', [CartController::class, 'checkout']);
 });
 
 // A simple public API for the Next.js storefront to fetch products
@@ -30,14 +41,18 @@ Route::get('/products', function () {
         $name = is_string($nameField) ? $nameField : (is_array($nameField) ? ($nameField['en'] ?? 'Unknown') : ($nameField->value ?? 'Unknown'));
         $description = is_string($descField) ? $descField : (is_array($descField) ? ($descField['en'] ?? '') : ($descField->value ?? ''));
 
+        $mediaUrls = $product->media->map(function($m) { return $m->getUrl(); })->toArray();
+
         return [
             'id' => $product->id,
-            'slug' => 'product-' . $product->id, // In a real app we would use Lunar's Url model
+            'variant_id' => $variant ? $variant->id : null,
+            'slug' => 'product-' . $product->id,
             'title' => $name,
             'desc' => strip_tags($description),
             'price' => $price ? $price->price->decimal : 0.00,
             'currency' => $price ? $price->currency->code : 'USD',
-            'img' => $media ? $media->getUrl() : null,
+            'img' => !empty($mediaUrls) ? $mediaUrls[0] : null,
+            'images' => $mediaUrls,
         ];
     });
 
